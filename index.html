@@ -206,7 +206,7 @@
       
     </div>
     <div class="disclaimer">
-      <strong>Security Notice:</strong> This tool is for educational purposes only. Do not use generated keys for sensitive accounts. We are not responsible for any data loss or security issues arising from the use of this tool.
+      <strong>Security Notice:</strong> This tool is for educational purposes only. Do not use generated keys for sensitive accounts. By using this tool, you accept the terms and conditions and privacy policy. You use this tool at your own responsibility; we are not responsible for any data loss, security issues, or legal claims. If a message is cracked by a hacker, we are not responsible.
     </div>
 
     <!-- Tabs -->
@@ -322,7 +322,7 @@
       muteBtn.classList.toggle('muted', isMuted);
       if (isMuted) {
         window.speechSynthesis.cancel(); // Stop any ongoing speech
-        speak('Audio muted.');
+        speak('Audio muted.', { force: true });
       } else {
         speak('Audio unmuted.');
       }
@@ -476,8 +476,8 @@
       return generated.split('').sort(() => Math.random() - 0.5).join('');
     }
 
-    function speak(text) {
-      if (isMuted || !window.speechSynthesis) return;
+    function speak(text, { force = false } = {}) {
+      if ((!force && isMuted) || !window.speechSynthesis) return;
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.rate = 1;
       window.speechSynthesis.speak(utterance);
